@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "xenon",
+  "version": "${version}",
+  "name": "Xenon",
+  "description": "Makes visible players cheap to draw: distance LOD, detail culling and skin atlasing for multiplayer player models. Designed to work alongside Sodium, Iris and Entity Culling.",
+  "authors": ["SCA"],
+  "license": "CC0-1.0",
+  "icon": {
+    "128": "assets/xenon/icon.png",
+    "1024": "assets/xenon/icon-1024.png"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.sca.xenon.Xenon"],
+    "modmenu": ["com.sca.xenon.integration.ModMenuIntegration"]
+  },
+  "mixins": [
+    {
+      "config": "xenon.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

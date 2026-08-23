@@ -1,0 +1,160 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+def fabricApiVersions = [
+		'1.21.5': '0.128.2+1.21.5',
+		'1.21.6': '0.128.2+1.21.6',
+		'1.21.7': '0.129.0+1.21.7',
+		'1.21.8': '0.136.1+1.21.8',
+]
+
+def modmenuVersions = [
+		'1.21.5': '14.0.2',
+		'1.21.6': '15.0.2',
+		'1.21.7': '15.0.2',
+		'1.21.8': '15.0.2',
+]
+
+def mcVersion = stonecutter.current.version
+def fabricApiVersion = fabricApiVersions[mcVersion]
+if (fabricApiVersion == null) {
+	throw new GradleException("No fabric-api version pinned for Minecraft ${mcVersion}; "
+			+ "add one to fabricApiVersions in build.gradle.")
+}
+
+def xenonVariant = (project.findProperty('xenonVariant') ?: 'debug').toString()
+if (!(xenonVariant in ['debug', 'release'])) {
+	throw new GradleException("xenonVariant must be 'debug' or 'release', got '${xenonVariant}'")
+}
+def includeBench = xenonVariant == 'debug'
+
+version = "${project.mod_version}+${mcVersion}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/releases' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${mcVersion}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+	modCompileOnly "com.terraformersmc:modmenu:${modmenuVersions[mcVersion]}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "includeBench", includeBench
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version, "minecraft_version": mcVersion
+	}
+	filesMatching("xenon.client.mixins.json") {
+		expand "benchMixinEntry": (includeBench ? '"AbstractClientPlayerMixin",\n    ' : '')
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+def generatedFlagsDir = layout.buildDirectory.dir("generated/xenon/java")
+def genBuildFlags = tasks.register("genBuildFlags") {
+	def outFile = generatedFlagsDir.map { it.file("com/sca/xenon/BuildFlags.java") }
+	outputs.file(outFile)
+	inputs.property("includeBench", includeBench)
+	doLast {
+		def f = outFile.get().asFile
+		f.parentFile.mkdirs()
+		f.text = "package com.sca.xenon;\n\n" +
+				"public final class BuildFlags {\n" +
+				"    public static final boolean INCLUDE_BENCH = ${includeBench};\n\n" +
+				"    private BuildFlags() {\n" +
+				"    }\n" +
+				"}\n"
+	}
+}
+sourceSets.main.java.srcDir(generatedFlagsDir)
+tasks.named("compileJava") { dependsOn(genBuildFlags) }
+tasks.named("sourcesJar") { dependsOn(genBuildFlags) }
+
+jar {
+	from("LICENSE") { rename { "${it}_${project.base.archivesName.get()}" } }
+	if (!includeBench) {
+		exclude "com/sca/xenon/bench/**"
+		exclude "com/sca/xenon/mixin/AbstractClientPlayerMixin.class"
+	}
+}
+
+def outputDir = rootProject.layout.projectDirectory.dir("output/${mcVersion}")
+tasks.register("copyOutput", Copy) {
+	dependsOn(tasks.named("remapJar"), tasks.named("remapSourcesJar"))
+	from(tasks.named("remapJar").flatMap { it.archiveFile }) {
+		rename { "xenon-${mcVersion}_${xenonVariant}.jar" }
+	}
+	from(tasks.named("remapSourcesJar").flatMap { it.archiveFile }) {
+		rename { "xenon-${mcVersion}_sources.jar" }
+	}
+	into outputDir
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+	}
+}
+
+loom {
+	runs {
+		benchmark {
+			client()
+			configName = "Xenon Benchmark"
+			ideConfigGenerated = false
+			property("xenon.autobench", (project.findProperty("benchSpec") ?: "sweep").toString())
+			property("xenon.autobench.label", (project.findProperty("benchLabel") ?: "baseline").toString())
+			property("xenon.autobench.quit", (project.findProperty("benchQuit") ?: "true").toString())
+		}
+	}
+}
+
+loom {
+	runs {
+		benchmark {
+			property("xenon.features", (project.findProperty("benchFeatures") ?: "").toString())
+			property("xenon.bench.gear", (project.findProperty("benchGear") ?: "false").toString())
+		}
+	}
+}
+
+loom {
+	runs {
+		benchmark {
+			property("xenon.bench.near", (project.findProperty("benchNear") ?: "false").toString())
+			property("xenon.bench.screenshot", (project.findProperty("benchScreenshot") ?: "false").toString())
+		}
+	}
+}
+
+loom {
+	runs {
+		benchmark {
+			property("xenon.autobench.variants", (project.findProperty("benchVariants") ?: "").toString())
+		}
+	}
+}

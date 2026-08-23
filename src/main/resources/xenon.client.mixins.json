@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.sca.xenon.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    ${benchMixinEntry}"CompositeRenderTypeMixin",
+    "EntityRenderDispatcherMixin",
+    "ArmedEntityRenderStateMixin",
+    "LivingEntityRendererAtlasMixin",
+    "MinecraftMixin",
+    "PlayerRendererMixin",
+    "RenderBuffersMixin",
+    "WingsLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
