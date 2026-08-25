@@ -4,7 +4,7 @@ Xenon is a client side Fabric mod that makes crowds of players cheap to draw.
 
 Minecraft gives every player skin its own texture, and every distinct texture forces a separate draw call. A crowd of fifty players means fifty draw calls that can't batch together. Xenon cuts that cost with distance based detail reduction and nametag culling, both on by default, plus an optional skin atlasing mode that packs every skin into one shared texture so a whole crowd draws in far fewer calls.
 
-Works alongside Sodium, Iris, and Entity Culling. Minecraft 1.21.5 to 1.21.8, Fabric, client only.
+Works alongside Sodium, Iris, and Entity Culling.
 
 ## Performance
 
