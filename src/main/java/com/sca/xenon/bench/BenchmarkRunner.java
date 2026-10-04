@@ -238,7 +238,7 @@ public final class BenchmarkRunner {
         Path file = dir.resolve(label + "-" + stamp + ".csv");
         StringBuilder sb = new StringBuilder();
         sb.append("# label=").append(label)
-                .append(" mc=1.21.8")
+                .append(" mc=").append(minecraftVersion())
                 .append(" xenon_enabled=").append(ConfigManager.get().enabled)
                 .append(" lod=").append(CompatPolicy.isActive(Feature.OUTER_LAYER_LOD))
                 .append(" nametag_cull=").append(CompatPolicy.isActive(Feature.NAMETAG_CULL))
@@ -259,6 +259,17 @@ public final class BenchmarkRunner {
             LOG.warn("Could not write {}: {}", file, e.toString());
             return null;
         }
+    }
+
+    /**
+     * The Minecraft version this run measured. Recorded in the CSV header so a result
+     * file is self-describing; the same source tree builds against 1.21.5 through
+     * 1.21.8, so this must not be hardcoded.
+     */
+    private static String minecraftVersion() {
+        return FabricLoader.getInstance().getModContainer("minecraft")
+                .map(container -> container.getMetadata().getVersion().getFriendlyString())
+                .orElse("unknown");
     }
 
     private static int estimateSeconds() {

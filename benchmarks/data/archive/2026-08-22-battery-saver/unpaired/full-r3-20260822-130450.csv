@@ -1,0 +1,8 @@
+# label=full-r3 mc=1.21.8 xenon_enabled=true lod=true nametag_cull=true anim_throttle=false atlas=false
+players,frames,mean_fps,low1pct_fps,mean_frame_ms,p95_frame_ms,p99_frame_ms,mean_render_ms,mean_player_render_ms,mean_other_entity_ms,mean_setup_anim_ms,player_share_pct,immediate_draws_per_frame,player_draws_per_frame,players_per_frame,min_players,max_players,throttled
+0,2364,236.46,105.27,4.229,6.994,8.508,3.181,0.000,0.000,0.000,0.0,3.1,0.0,0.0,0,0,false
+10,1786,178.69,85.28,5.596,8.789,10.231,4.347,0.866,0.000,0.003,19.9,61.1,55.0,10.0,10,10,false
+25,1622,162.16,77.24,6.167,9.133,11.453,4.924,1.575,0.000,0.005,32.0,125.1,119.0,25.0,25,25,false
+50,1326,132.62,69.87,7.540,10.802,12.642,6.163,2.721,0.000,0.009,44.1,226.8,220.8,50.0,50,50,false
+100,1012,101.21,56.09,9.881,13.282,15.399,8.291,4.456,0.000,0.016,53.7,352.6,346.2,100.0,100,100,false
+200,650,65.01,35.22,15.382,22.642,26.143,13.221,8.531,0.000,0.031,64.5,622.6,616.5,200.0,200,200,false

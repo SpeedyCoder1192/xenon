@@ -1,0 +1,8 @@
+# label=baseline2 mc=1.21.8 xenon_enabled=true lod=true nametag_cull=true anim_throttle=true atlas=false
+players,frames,mean_fps,low1pct_fps,mean_frame_ms,p95_frame_ms,p99_frame_ms,mean_render_ms,mean_player_render_ms,mean_other_entity_ms,player_share_pct,immediate_draws_per_frame,player_draws_per_frame,players_per_frame,min_players,max_players
+0,1667,166.67,55.08,6.000,10.308,13.913,4.471,0.000,0.000,0.0,4.6,0.0,0.0,0,0
+10,2438,243.80,73.75,4.102,7.547,12.323,3.394,0.387,0.000,11.4,34.5,29.0,10.0,10,10
+25,2833,283.27,138.45,3.530,5.313,6.356,3.070,0.632,0.000,20.6,79.8,74.0,25.0,25,25
+50,2217,205.33,14.99,4.870,5.979,7.025,3.908,1.250,0.000,32.0,154.8,149.0,50.0,50,50
+100,1400,139.95,29.90,7.145,10.398,33.357,5.703,2.813,0.000,49.3,304.8,299.0,100.0,100,100
+200,299,29.95,29.29,33.387,33.700,33.831,12.275,6.376,0.000,51.9,604.9,599.0,200.0,200,200

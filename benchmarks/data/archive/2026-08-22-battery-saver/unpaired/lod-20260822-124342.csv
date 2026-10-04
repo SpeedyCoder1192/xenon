@@ -1,0 +1,8 @@
+# label=lod mc=1.21.8 xenon_enabled=true lod=true nametag_cull=false anim_throttle=false atlas=false
+players,frames,mean_fps,low1pct_fps,mean_frame_ms,p95_frame_ms,p99_frame_ms,mean_render_ms,mean_player_render_ms,mean_other_entity_ms,mean_setup_anim_ms,player_share_pct,immediate_draws_per_frame,player_draws_per_frame,players_per_frame,min_players,max_players,throttled
+0,3597,359.72,151.62,2.780,4.540,5.799,2.433,0.000,0.000,0.000,0.0,3.1,0.0,0.0,0,0,false
+10,3146,314.65,137.67,3.178,5.367,6.534,2.808,0.610,0.000,0.002,21.7,61.1,55.0,10.0,10,10,false
+25,2642,264.16,118.81,3.786,6.161,7.153,3.389,1.281,0.000,0.003,37.8,133.0,127.0,25.0,25,25,false
+50,1924,192.38,98.57,5.198,7.700,8.751,4.723,2.398,0.000,0.006,50.8,256.9,250.8,50.0,50,50,false
+100,1366,136.61,78.28,7.320,9.978,11.653,6.730,4.182,0.000,0.011,62.1,468.2,462.2,100.0,100,100,false
+200,901,90.07,55.90,11.103,13.775,15.716,10.323,7.308,0.000,0.021,70.8,820.5,814.5,200.0,200,200,false

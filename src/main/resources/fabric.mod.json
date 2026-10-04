@@ -3,7 +3,7 @@
   "id": "xenon",
   "version": "${version}",
   "name": "Xenon",
-  "description": "Makes visible players cheap to draw: distance LOD, detail culling and skin atlasing for multiplayer player models. Designed to work alongside Sodium, Iris and Entity Culling.",
+  "description": "Makes distant players cheaper to render: distance LOD for outer skin layers, armor trims, capes and held items, plus nametag culling past 32 blocks. Nothing within 16 blocks is changed. Client only, every feature individually toggleable, and designed to sit alongside Sodium, Iris and Entity Culling rather than replace them.",
   "authors": ["SCA"],
   "license": "CC0-1.0",
   "icon": {

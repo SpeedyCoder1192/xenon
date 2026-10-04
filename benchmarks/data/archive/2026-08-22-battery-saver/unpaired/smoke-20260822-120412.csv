@@ -1,0 +1,4 @@
+# label=smoke mc=1.21.8 xenon_enabled=true lod=true nametag_cull=true anim_throttle=true atlas=false
+players,frames,mean_fps,low1pct_fps,mean_frame_ms,p95_frame_ms,p99_frame_ms,mean_render_ms,mean_player_render_ms,player_share_pct,draws_per_frame,player_draws_per_frame,players_per_frame
+0,1658,165.81,63.14,6.031,9.766,14.340,4.875,0.000,0.0,6.0,0.0,0.0
+10,1578,157.81,69.19,6.337,9.501,12.739,5.158,0.429,8.3,36.2,30.0,10.0
