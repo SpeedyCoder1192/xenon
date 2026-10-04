@@ -91,4 +91,3 @@ A few mods do conflict with specific features, so Xenon switches off just that f
 
 If Xenon misbehaves next to something, switch off the one feature rather than uninstalling. `/xenon status` will tell you what's currently active.
 
-Minecraft 1.21.5 to 1.21.8, Fabric, client only. Nothing is required on the server.

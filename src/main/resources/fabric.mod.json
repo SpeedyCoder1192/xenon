@@ -5,7 +5,7 @@
   "name": "Xenon",
   "description": "Makes distant players cheaper to render: distance LOD for outer skin layers, armor trims, capes and held items, plus nametag culling past 32 blocks. Nothing within 16 blocks is changed. Client only, every feature individually toggleable, and designed to sit alongside Sodium, Iris and Entity Culling rather than replace them.",
   "authors": ["SCA"],
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": {
     "128": "assets/xenon/icon.png",
     "1024": "assets/xenon/icon-1024.png"

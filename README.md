@@ -129,4 +129,4 @@ Release jars leave out the benchmark harness:
 
 ## License
 
-CC0-1.0.
+MIT. See [LICENSE](LICENSE).
