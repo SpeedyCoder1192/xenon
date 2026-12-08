@@ -62,6 +62,14 @@ final class AtlasVertexConsumer implements VertexConsumer {
     }
     *///?}
 
+    //? if >=26.3 {
+    /*@Override
+    public VertexConsumer setUv3(float u, float v) {
+        // Not the skin texture's coordinates, so they pass through untransformed.
+        return delegate.setUv3(u, v);
+    }
+    *///?}
+
     @Override
     public void addVertex(float x, float y, float z, int color, float u, float v,
                            int overlay, int light, float nx, float ny, float nz) {

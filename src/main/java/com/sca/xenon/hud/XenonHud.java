@@ -46,8 +46,12 @@ public final class XenonHud {
         List<String> lines = new ArrayList<>();
         lines.add("Xenon " + (ConfigManager.get().enabled ? "on" : "off"));
         lines.add(String.format(Locale.ROOT, "players rendered  %d", frame.playersRendered()));
+        //? if >=26.2 {
+        /*lines.add("immediate draws   not counted on this version");
+        *///?} else {
         lines.add(String.format(Locale.ROOT, "immediate draws   %d  (players %d)",
                 frame.drawCalls(), frame.drawCallsInPlayers()));
+        //?}
         lines.add(String.format(Locale.ROOT, "frame             %.2f ms", frame.frameMs()));
         lines.add(String.format(Locale.ROOT, "player render     %.2f ms  (%.1f%%)",
                 frame.playerMs(), frame.playerSharePercent()));

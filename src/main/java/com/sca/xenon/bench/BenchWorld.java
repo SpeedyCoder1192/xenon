@@ -2,8 +2,10 @@ package com.sca.xenon.bench;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.Difficulty;
+//? if <26.1 {
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.GameRules;
+//?}
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -28,6 +30,16 @@ public final class BenchWorld {
 
     public static void create() {
         LOG.info("Creating benchmark world {} (seed {})", NAME, SEED);
+        //? if >=26.1 {
+        /*// Game rules moved out of LevelSettings; the benchmark sets the ones it cares about
+        // by command anyway, so the world just starts on the defaults.
+        LevelSettings settings = new LevelSettings(
+                NAME,
+                GameType.CREATIVE,
+                new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false),
+                true,
+                WorldDataConfiguration.DEFAULT);
+        *///?} else {
         LevelSettings settings = new LevelSettings(
                 NAME,
                 GameType.CREATIVE,
@@ -36,6 +48,7 @@ public final class BenchWorld {
                 true,
                 new GameRules(FeatureFlags.DEFAULT_FLAGS),
                 WorldDataConfiguration.DEFAULT);
+        //?}
         WorldOptions options = new WorldOptions(SEED, true, false);
         Minecraft.getInstance().createWorldOpenFlows()
                 .createFreshLevel(NAME, settings, options, WorldPresets::createNormalWorldDimensions, null);

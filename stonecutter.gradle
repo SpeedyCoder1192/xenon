@@ -20,5 +20,25 @@ stonecutter.parameters { cfg ->
 			it.replace('net.minecraft.world.level.GameRules', 'net.minecraft.world.level.gamerules.GameRules')
 			it.replace('RenderType.entityTranslucent(', 'net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(')
 		}
+		rules.string(cfg.eval(cfg.current.version, '>=26.1')) { it ->
+			it.replace('net.minecraft.client.gui.GuiGraphics', 'net.minecraft.client.gui.GuiGraphicsExtractor')
+			it.replace('GuiGraphics graphics', 'GuiGraphicsExtractor graphics')
+			it.replace('public void render(', 'public void extractRenderState(')
+			it.replace('super.render(graphics,', 'super.extractRenderState(graphics,')
+			it.replace('this.renderBackground(graphics,', 'this.extractBackground(graphics,')
+			it.replace('graphics.drawString(', 'graphics.text(')
+			it.replace('graphics.drawCenteredString(', 'graphics.centeredText(')
+			it.replace('command.v2.ClientCommandManager', 'command.v2.ClientCommands')
+			it.replace('net.minecraft.client.renderer.state.CameraRenderState',
+					'net.minecraft.client.renderer.state.level.CameraRenderState')
+			it.replace('net/minecraft/client/renderer/state/CameraRenderState',
+					'net/minecraft/client/renderer/state/level/CameraRenderState')
+		}
+		rules.string(cfg.eval(cfg.current.version, '>=26.2')) { it ->
+			it.replace('Minecraft.getInstance().setScreen(', 'Minecraft.getInstance().gui.setScreen(')
+			it.replace('mc.getMainRenderTarget()', 'mc.gameRenderer.mainRenderTarget()')
+			it.replace('mc.getOverlay()', 'mc.gui.overlay()')
+			it.replace('mc.screen', 'mc.gui.screen()')
+		}
 	}
 }
