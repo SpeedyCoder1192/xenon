@@ -1,7 +1,7 @@
 {
   "required": true,
   "package": "com.sca.xenon.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_${java}",
   "client": [
     ${benchMixinEntry}"CompositeRenderTypeMixin",
     "EntityRenderDispatcherMixin",

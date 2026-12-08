@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version "${loom_version}"
+	id 'dev.kikugie.loom-back-compat'
 	id 'maven-publish'
 }
 
@@ -7,17 +7,26 @@ def fabricApiVersions = [
 		'1.21.5': '0.128.2+1.21.5',
 		'1.21.6': '0.128.2+1.21.6',
 		'1.21.7': '0.129.0+1.21.7',
-		'1.21.8': '0.136.1+1.21.8',
+		'1.21.8' : '0.136.1+1.21.8',
+		'1.21.9' : '0.134.1+1.21.9',
+		'1.21.10': '0.138.4+1.21.10',
+		'1.21.11': '0.141.7+1.21.11',
+		'26.3'   : '0.168.0+26.3',
 ]
 
 def modmenuVersions = [
 		'1.21.5': '14.0.2',
 		'1.21.6': '15.0.2',
 		'1.21.7': '15.0.2',
-		'1.21.8': '15.0.2',
+		'1.21.8' : '15.0.2',
+		'1.21.9' : '16.0.1',
+		'1.21.10': '16.0.1',
+		'1.21.11': '17.0.1',
+		'26.3'   : '21.0.2',
 ]
 
 def mcVersion = stonecutter.current.version
+def javaVersion = stonecutter.current.parsed >= '26.1' ? 25 : 21
 def fabricApiVersion = fabricApiVersions[mcVersion]
 if (fabricApiVersion == null) {
 	throw new GradleException("No fabric-api version pinned for Minecraft ${mcVersion}; "
@@ -43,7 +52,7 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${mcVersion}"
-	mappings loom.officialMojangMappings()
+	loomx.applyMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
 	modCompileOnly "com.terraformersmc:modmenu:${modmenuVersions[mcVersion]}"
@@ -52,22 +61,24 @@ dependencies {
 processResources {
 	inputs.property "version", project.version
 	inputs.property "includeBench", includeBench
+	inputs.property "javaVersion", javaVersion
 	filesMatching("fabric.mod.json") {
-		expand "version": project.version, "minecraft_version": mcVersion
+		expand "version": project.version, "minecraft_version": mcVersion,
+				"java": javaVersion
 	}
 	filesMatching("xenon.client.mixins.json") {
-		expand "benchMixinEntry": (includeBench ? '"AbstractClientPlayerMixin",\n    ' : '')
+		expand "benchMixinEntry": (includeBench ? '"AbstractClientPlayerMixin",\n    ' : ''),
+				"java": javaVersion
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = javaVersion
 }
 
 java {
 	withSourcesJar()
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
 }
 
 def generatedFlagsDir = layout.buildDirectory.dir("generated/xenon/java")

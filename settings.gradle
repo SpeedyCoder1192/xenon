@@ -8,16 +8,31 @@ pluginManagement {
 }
 
 plugins {
-	id 'dev.kikugie.stonecutter' version '0.9.7'
+	id 'dev.kikugie.stonecutter' version '0.9.8'
+	id 'dev.kikugie.loom-back-compat' version '0.4.2'
 }
 
 stonecutter {
-	centralScript = 'build.gradle'
 	kotlinController = false
 
 	create(rootProject) {
-		versions '1.21.5', '1.21.6', '1.21.7', '1.21.8'
-		vcsVersion = '1.21.8'
+		// NeoForge can be added here as a second loader per version.
+		def mc = { String v, String... loaders ->
+			loaders.each { loader ->
+				version("$v-$loader", v).buildscript = "build.${loader}.gradle"
+			}
+		}
+
+		mc('26.3', 'fabric')
+		mc('1.21.11', 'fabric')
+		mc('1.21.10', 'fabric')
+		mc('1.21.9', 'fabric')
+		mc('1.21.8', 'fabric')
+		mc('1.21.7', 'fabric')
+		mc('1.21.6', 'fabric')
+		mc('1.21.5', 'fabric')
+
+		vcsVersion = '1.21.8-fabric'
 	}
 }
 
