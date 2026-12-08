@@ -2,4 +2,23 @@ plugins {
 	id 'dev.kikugie.stonecutter'
 }
 
-stonecutter.active '1.21.8'
+stonecutter.active '1.21.8-fabric'
+
+// The sources are written against 1.21.8. These carry the straight renames forward;
+// anything that changed shape rather than name uses //? comments in the code instead.
+stonecutter.parameters { cfg ->
+	cfg.replacements { rules ->
+		rules.string(cfg.eval(cfg.current.version, '>=1.21.9')) { it ->
+			it.replace('net.minecraft.client.resources.PlayerSkin', 'net.minecraft.world.entity.player.PlayerSkin')
+			it.replace('net/minecraft/client/resources/PlayerSkin', 'net/minecraft/world/entity/player/PlayerSkin')
+			it.replace('PlayerRenderState', 'AvatarRenderState')
+		}
+		rules.string(cfg.eval(cfg.current.version, '>=1.21.11')) { it ->
+			it.replace('ResourceLocation', 'Identifier')
+			it.replace('net.minecraft.client.renderer.RenderType', 'net.minecraft.client.renderer.rendertype.RenderType')
+			it.replace('net/minecraft/client/renderer/RenderType', 'net/minecraft/client/renderer/rendertype/RenderType')
+			it.replace('net.minecraft.world.level.GameRules', 'net.minecraft.world.level.gamerules.GameRules')
+			it.replace('RenderType.entityTranslucent(', 'net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(')
+		}
+	}
+}

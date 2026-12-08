@@ -5,6 +5,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
+//? if >=1.21.9 {
+/*import net.minecraft.core.ClientAsset;
+import net.minecraft.world.entity.player.PlayerModelType;
+*///?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +44,10 @@ public final class SyntheticSkins {
         DynamicTexture texture = new DynamicTexture(() -> "xenon-bench-skin-" + index, image);
         Minecraft.getInstance().getTextureManager().register(id, texture);
 
+        //? if >=1.21.9 {
+        /*ClientAsset.Texture body = new ClientAsset.ResourceTexture(id, id);
+        return new PlayerSkin(body, null, null, PlayerModelType.WIDE, false);
+        *///?} else
         return new PlayerSkin(id, null, null, null, PlayerSkin.Model.WIDE, false);
     }
 

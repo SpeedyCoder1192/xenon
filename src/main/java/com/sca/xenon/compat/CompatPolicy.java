@@ -29,6 +29,11 @@ public final class CompatPolicy {
                     + " (" + skinLayers + ") renders the outer layer itself");
         }
 
+        //? if >=1.21.9 {
+        /*block(Feature.SKIN_ATLAS, "Minecraft moved entity rendering to the submit queue in 1.21.9, "
+                + "so there is no buffer source left to reroute");
+        *///?}
+
         String etf = KnownMod.ETF.presentAs();
         if (etf != null) {
             block(Feature.SKIN_ATLAS, KnownMod.ETF.displayName()

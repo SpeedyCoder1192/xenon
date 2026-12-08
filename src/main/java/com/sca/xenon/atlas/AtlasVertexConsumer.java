@@ -50,6 +50,18 @@ final class AtlasVertexConsumer implements VertexConsumer {
         return delegate.setNormal(x, y, z);
     }
 
+    //? if >=1.21.11 {
+    /*@Override
+    public VertexConsumer setColor(int argb) {
+        return delegate.setColor(argb);
+    }
+
+    @Override
+    public VertexConsumer setLineWidth(float width) {
+        return delegate.setLineWidth(width);
+    }
+    *///?}
+
     @Override
     public void addVertex(float x, float y, float z, int color, float u, float v,
                            int overlay, int light, float nx, float ny, float nz) {

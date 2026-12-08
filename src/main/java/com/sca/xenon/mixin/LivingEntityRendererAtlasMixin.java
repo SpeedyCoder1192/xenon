@@ -1,22 +1,27 @@
 package com.sca.xenon.mixin;
 
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+//? if <1.21.9 {
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.sca.xenon.atlas.XenonAtlas;
 import com.sca.xenon.compat.CompatPolicy;
 import com.sca.xenon.compat.Feature;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.entity.state.PlayerRenderState;
 import net.minecraft.resources.ResourceLocation;
-import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+//?}
+import org.spongepowered.asm.mixin.Mixin;
 
+// 1.21.9 moved entity rendering to the submit queue, so there is no buffer source left to
+// redirect. Skin atlasing is off from that version on; see CompatPolicy.
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererAtlasMixin {
 
+    //? if <1.21.9 {
     @Redirect(
             method = "render(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;"
                     + "Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
@@ -38,4 +43,5 @@ public abstract class LivingEntityRendererAtlasMixin {
         }
         return bufferSource.getBuffer(renderType);
     }
+    //?}
 }
